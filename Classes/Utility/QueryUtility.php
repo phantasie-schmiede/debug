@@ -11,6 +11,9 @@ declare(strict_types=1);
 
 namespace PSBits\Debug\Utility;
 
+use ArgumentCountError;
+use Doctrine\DBAL\Exception;
+use InvalidArgumentException;
 use PSBits\Debug\Helper\Backtrace;
 use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
@@ -19,17 +22,18 @@ use TYPO3\CMS\Core\View\ViewFactoryInterface;
 use TYPO3\CMS\Extbase\Persistence\Generic\Storage\Typo3DbQueryParser;
 use TYPO3\CMS\Extbase\Persistence\QueryInterface;
 
+use function array_keys;
+use function array_values;
 use function is_string;
+use function str_replace;
 
-/**
- * Class QueryUtility
- *
- * @package PSBits\Debug\Utility
- */
 class QueryUtility
 {
     /**
      * @param QueryInterface<object> $query
+     * @throws ArgumentCountError
+     * @throws Exception
+     * @throws InvalidArgumentException
      */
     public static function debug(QueryInterface $query, ?string $title = null): void
     {
@@ -53,17 +57,17 @@ class QueryUtility
             ->create(
                 new ViewFactoryData(
                     templatePathAndFilename: GeneralUtility::getFileAbsFileName(
-                        'EXT:debug/Resources/Private/Templates/Message.html'
+                        'EXT:debug/Resources/Private/Templates/Message.html',
                     ),
                     request                : $request,
-                )
+                ),
             );
         $view->assignMultiple([
             // Revert search order so that "value10" gets replaced before "value1"!
             'message' => str_replace(array_reverse($searchArray), array_reverse($replaceArray), $sql),
             'title'   => $title ?: (new Backtrace())->getFormattedOutput(
                 'Query from {class}::{function} in {file}:{line}',
-                2
+                2,
             ),
         ]);
 

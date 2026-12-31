@@ -25,15 +25,13 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 use function get_class;
 use function ob_get_clean;
 use function ob_start;
+use function str_contains;
+use function strtolower;
 
 /**
- * Class QueryUtilityTest
- *
  * Runs QueryUtility::debug() with a real Extbase query: the SQL is generated
  * by the Typo3DbQueryParser and rendered through the extension's own Fluid
  * template.
- *
- * @package PSBits\Debug\Tests\Functional\Utility
  */
 class QueryUtilityTest extends FunctionalTestCase
 {
@@ -84,7 +82,7 @@ class QueryUtilityTest extends FunctionalTestCase
                 GeneralUtility::makeInstance(ConnectionPool::class)
                     ->getConnectionForTable('pages')
                     ->getDatabasePlatform(),
-            )
+            ),
         );
         $uidColumn = match (true) {
             str_contains($platform, 'sqlite')                                    => 'uid INTEGER PRIMARY KEY AUTOINCREMENT',

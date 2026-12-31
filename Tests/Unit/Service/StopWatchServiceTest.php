@@ -12,6 +12,8 @@ declare(strict_types=1);
 namespace PSBits\Debug\Tests\Unit\Service;
 
 use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\Exception;
+use PHPUnit\Framework\ExpectationFailedException;
 use PSBits\Debug\Service\StopWatchService;
 use RuntimeException;
 use TYPO3\TestingFramework\Core\Unit\UnitTestCase;
@@ -20,13 +22,12 @@ use function ob_get_clean;
 use function ob_start;
 use function str_contains;
 
-/**
- * Class StopWatchServiceTest
- *
- * @package PSBits\Debug\Tests\Unit\Service
- */
 class StopWatchServiceTest extends UnitTestCase
 {
+    /**
+     * @throws ExpectationFailedException
+     * @throws RuntimeException
+     */
     #[Test]
     public function resetAllowsRestarting(): void
     {
@@ -38,6 +39,11 @@ class StopWatchServiceTest extends UnitTestCase
         self::assertNotSame(0.0, $stopWatch->getStartTime());
     }
 
+    /**
+     * @throws Exception
+     * @throws ExpectationFailedException
+     * @throws RuntimeException
+     */
     #[Test]
     public function splitRecordsTheElapsedSplitTime(): void
     {
@@ -52,15 +58,9 @@ class StopWatchServiceTest extends UnitTestCase
         self::assertTrue(str_contains($stopWatch->getTimeLog()[0], 'split one'));
     }
 
-    #[Test]
-    public function startSetsTheStartTime(): void
-    {
-        $stopWatch = new StopWatchService();
-        $stopWatch->start();
-
-        self::assertNotSame(0.0, $stopWatch->getStartTime());
-    }
-
+    /**
+     * @throws RuntimeException
+     */
     #[Test]
     public function startingARunningStopWatchRaisesAnException(): void
     {
@@ -73,6 +73,24 @@ class StopWatchServiceTest extends UnitTestCase
         $stopWatch->start();
     }
 
+    /**
+     * @throws ExpectationFailedException
+     * @throws RuntimeException
+     */
+    #[Test]
+    public function startSetsTheStartTime(): void
+    {
+        $stopWatch = new StopWatchService();
+        $stopWatch->start();
+
+        self::assertNotSame(0.0, $stopWatch->getStartTime());
+    }
+
+    /**
+     * @throws Exception
+     * @throws ExpectationFailedException
+     * @throws RuntimeException
+     */
     #[Test]
     public function stopWritesTheTotalTimeAndResetsTheStopWatch(): void
     {
@@ -91,6 +109,10 @@ class StopWatchServiceTest extends UnitTestCase
         self::assertCount(1, $stopWatch->getTimeLog());
     }
 
+    /**
+     * @throws ExpectationFailedException
+     * @throws RuntimeException
+     */
     #[Test]
     public function theCommentIsAppendedToTheLogEntry(): void
     {
@@ -105,6 +127,9 @@ class StopWatchServiceTest extends UnitTestCase
         self::assertStringContainsString(' // my comment', $stopWatch->getTimeLog()[0]);
     }
 
+    /**
+     * @throws ExpectationFailedException
+     */
     #[Test]
     public function theConstructorAcceptsCustomValues(): void
     {
@@ -114,6 +139,9 @@ class StopWatchServiceTest extends UnitTestCase
         self::assertSame(2, $stopWatch->getPrecision());
     }
 
+    /**
+     * @throws ExpectationFailedException
+     */
     #[Test]
     public function theConstructorAppliesItsDefaults(): void
     {

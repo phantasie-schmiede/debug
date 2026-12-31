@@ -11,11 +11,8 @@ declare(strict_types=1);
 
 namespace PSBits\Debug\Helper;
 
-/**
- * Class Backtrace
- *
- * @package PSBits\Debug\Helper
- */
+use function str_replace;
+
 class Backtrace
 {
     public const string DEFAULT_FORMAT = '{class}::{function} in {file}:{line}';
@@ -96,7 +93,7 @@ class Backtrace
                 (string)$this->getCallerLine($level),
                 $this->getCallerFile($level),
             ],
-            $format
+            $format,
         );
     }
 }

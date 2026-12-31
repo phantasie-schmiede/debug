@@ -14,11 +14,6 @@ namespace PSBits\Debug\Service;
 use RuntimeException;
 use TYPO3\CMS\Core\Utility\DebugUtility;
 
-/**
- * Class StopWatchService
- *
- * @package PSBits\Debug\Service
- */
 class StopWatchService
 {
     protected string $header    = '';
@@ -93,12 +88,15 @@ class StopWatchService
         $this->setSplitTime($newSplitTime);
     }
 
+    /**
+     * @throws RuntimeException
+     */
     public function start(): void
     {
         if (0.0 !== $this->getStartTime()) {
             throw new RuntimeException(
                 'StopWatch was still running. It has to be stopped or resetted in order to be started again!',
-                1551096470
+                1551096470,
             );
         }
 
@@ -127,15 +125,15 @@ class StopWatchService
         if (0.0 === $this->getSplitTime()) {
             $line = 'Total time: ' . number_format(
                 $currentTime - $this->getStartTime(),
-                $this->getPrecision()
+                $this->getPrecision(),
             ) . ' seconds';
         } else {
             $line = 'Split time: ' . number_format(
                 $currentTime - $this->getSplitTime(),
-                $this->getPrecision()
+                $this->getPrecision(),
             ) . ' seconds, Total time: ' . number_format(
                 $currentTime - $this->getStartTime(),
-                $this->getPrecision()
+                $this->getPrecision(),
             ) . ' seconds';
         }
 

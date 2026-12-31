@@ -11,22 +11,31 @@ declare(strict_types=1);
 
 namespace PSBits\Debug\Tests\Unit\ViewHelpers;
 
+use PHPUnit\Event\NoPreviousThrowableException;
 use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\Exception as FrameworkException;
+use PHPUnit\Framework\ExpectationFailedException;
+use PHPUnit\Framework\InvalidArgumentException;
+use PHPUnit\Framework\MockObject\Exception;
 use PSBits\Debug\Service\StopWatchService;
 use PSBits\Debug\ViewHelpers\Debug\StopWatchViewHelper;
+use RuntimeException;
 use TYPO3\TestingFramework\Core\Unit\UnitTestCase;
 use TYPO3Fluid\Fluid\Core\Rendering\RenderingContextInterface;
 
+use function array_map;
 use function ob_get_clean;
 use function ob_start;
 
-/**
- * Class StopWatchViewHelperTest
- *
- * @package PSBits\Debug\Tests\Unit\ViewHelpers
- */
 class StopWatchViewHelperTest extends UnitTestCase
 {
+    /**
+     * @throws Exception
+     * @throws ExpectationFailedException
+     * @throws FrameworkException
+     * @throws InvalidArgumentException
+     * @throws NoPreviousThrowableException
+     */
     #[Test]
     public function headerAndPrecisionAreRegisteredAsOptionalArguments(): void
     {
@@ -45,6 +54,14 @@ class StopWatchViewHelperTest extends UnitTestCase
         self::assertSame(4, $definitions['precision']->getDefaultValue());
     }
 
+    /**
+     * @throws Exception
+     * @throws ExpectationFailedException
+     * @throws FrameworkException
+     * @throws InvalidArgumentException
+     * @throws NoPreviousThrowableException
+     * @throws RuntimeException
+     */
     #[Test]
     public function renderReturnsTheChildrenAndMeasuresTheDuration(): void
     {
@@ -68,6 +85,13 @@ class StopWatchViewHelperTest extends UnitTestCase
         self::assertSame(0.0, $stopWatch->getStartTime(), 'The stop watch has been stopped and reset.');
     }
 
+    /**
+     * @throws Exception
+     * @throws ExpectationFailedException
+     * @throws InvalidArgumentException
+     * @throws NoPreviousThrowableException
+     * @throws RuntimeException
+     */
     #[Test]
     public function theDefaultArgumentsAreUsedWithoutExplicitArguments(): void
     {
@@ -85,6 +109,9 @@ class StopWatchViewHelperTest extends UnitTestCase
 
     /**
      * @param array<string, mixed> $arguments
+     * @throws Exception
+     * @throws InvalidArgumentException
+     * @throws NoPreviousThrowableException
      */
     private function createViewHelper(?StopWatchService $stopWatch = null, array $arguments = []): StopWatchViewHelper
     {

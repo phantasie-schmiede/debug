@@ -12,13 +12,9 @@ declare(strict_types=1);
 namespace PSBits\Debug\ViewHelpers\Debug;
 
 use PSBits\Debug\Service\StopWatchService;
+use RuntimeException;
 use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 
-/**
- * Class StopWatchViewHelper
- *
- * @package PSBits\Debug\ViewHelpers\Debug
- */
 class StopWatchViewHelper extends AbstractViewHelper
 {
     protected                  $escapeOutput = false;
@@ -37,6 +33,9 @@ class StopWatchViewHelper extends AbstractViewHelper
         $this->registerArgument('precision', 'integer', 'Number of decimals in output', false, 4);
     }
 
+    /**
+     * @throws RuntimeException
+     */
     public function render(): mixed
     {
         $this->stopWatchService->setHeader($this->arguments['header']);

@@ -12,16 +12,17 @@ declare(strict_types=1);
 namespace PSBits\Debug\Tests\Unit\Helper;
 
 use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\ExpectationFailedException;
+use PHPUnit\Framework\GeneratorNotSupportedException;
+use PHPUnit\Framework\InvalidArgumentException;
 use PSBits\Debug\Helper\Backtrace;
 use TYPO3\TestingFramework\Core\Unit\UnitTestCase;
 
-/**
- * Class BacktraceTest
- *
- * @package PSBits\Debug\Tests\Unit\Helper
- */
 class BacktraceTest extends UnitTestCase
 {
+    /**
+     * @throws ExpectationFailedException
+     */
     #[Test]
     public function getCallerReturnsTheClassAndFunctionOfTheGivenLevel(): void
     {
@@ -31,6 +32,10 @@ class BacktraceTest extends UnitTestCase
         self::assertSame(static::class . '::backtraceAtLevelTwo', $backtrace->getCaller(2));
     }
 
+    /**
+     * @throws ExpectationFailedException
+     * @throws InvalidArgumentException
+     */
     #[Test]
     public function theFormattedOutputResolvesAllPlaceholdersAtTheGivenLevel(): void
     {
@@ -42,6 +47,11 @@ class BacktraceTest extends UnitTestCase
         self::assertStringContainsString('BacktraceTest.php:', $output);
     }
 
+    /**
+     * @throws ExpectationFailedException
+     * @throws GeneratorNotSupportedException
+     * @throws InvalidArgumentException
+     */
     #[Test]
     public function theIndividualCallerAccessorsReportTheGivenLevel(): void
     {
